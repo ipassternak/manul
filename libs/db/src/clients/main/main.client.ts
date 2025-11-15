@@ -1,7 +1,7 @@
 import {
+  BeforeApplicationShutdown,
   Injectable,
   OnApplicationBootstrap,
-  OnApplicationShutdown,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { PrismaPg } from '@prisma/adapter-pg';
@@ -17,7 +17,7 @@ export class MainClient
   implements
     OnApplicationHealthCheck,
     OnApplicationBootstrap,
-    OnApplicationShutdown
+    BeforeApplicationShutdown
 {
   constructor(configService: ConfigService<DbConfig, true>) {
     super({
@@ -33,7 +33,7 @@ export class MainClient
     await this.$executeRawUnsafe('select 1');
   }
 
-  async onApplicationShutdown(): Promise<void> {
+  async beforeApplicationShutdown(): Promise<void> {
     await this.$disconnect();
   }
 
